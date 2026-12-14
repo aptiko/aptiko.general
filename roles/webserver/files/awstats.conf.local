@@ -1,2 +1,6 @@
 LogFormat="%host - %other %time1 %other %methodurl %code %bytesd %refererquot %uaquot %request_time %other %virtualname"
 DirIcons="/awstats-icon"
+# Debian's cron job also processes awstats.conf itself, which errors without a
+# SiteDomain; give it one and an empty log. Site configs override both.
+SiteDomain="localhost"
+LogFile="/dev/null"
