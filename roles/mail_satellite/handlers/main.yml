@@ -1,8 +1,9 @@
 ---
-- name: Reload Postfix
+# Restart, not reload: Postfix ignores inet_interfaces changes on reload
+- name: Restart Postfix
   ansible.builtin.service:
     name: postfix
-    state: reloaded
+    state: restarted
 
 - name: Postmap aliases
   ansible.builtin.command: postmap /etc/postfix/virtual

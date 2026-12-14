@@ -16,7 +16,7 @@
     dest: /etc/mailname
     mode: '0644'
   notify:
-    - Reload Postfix
+    - Restart Postfix
 
 - name: Configure Postfix
   ansible.builtin.template:
@@ -24,7 +24,7 @@
     dest: /etc/postfix/main.cf
     mode: '0644'
   notify:
-    - Reload Postfix
+    - Restart Postfix
 
 - name: Setup authentication
   ansible.builtin.template:
