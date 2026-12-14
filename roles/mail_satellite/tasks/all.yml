@@ -4,6 +4,12 @@
     name:
       - postfix
 
+- name: Install SASL mechanisms for smarthost authentication
+  ansible.builtin.apt:
+    name:
+      - libsasl2-modules
+  when: mail_satellite_smarthostusername | length > 0
+
 - name: Setup /etc/mailname
   ansible.builtin.copy:
     content: "{{ mail_satellite_mailname }}"
