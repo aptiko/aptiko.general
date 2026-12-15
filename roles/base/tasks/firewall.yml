@@ -74,6 +74,13 @@
     content: ""
     mode: "0644"
 
+- name: Create file /etc/nftables/ansible-forward.nft
+  ansible.builtin.copy:
+    dest: /etc/nftables/ansible-forward.nft
+    force: false
+    content: ""
+    mode: "0644"
+
 - name: Set nftables.conf
   ansible.builtin.template:
     src: nftables.conf

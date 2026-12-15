@@ -154,4 +154,9 @@ rules. Example::
         line: "ip saddr 18.19.20.21 drop"
       notify: Reload nftables
 
+These two files only affect traffic to the server itself. Forwarded traffic,
+such as that of Docker containers, is dropped unless a rule in
+:file:`/etc/nftables/ansible-forward.nft` accepts it. The :ref:`docker` role
+adds such a rule for Docker's default network.
+
 OBVIOUS WARNING: Make an error and you're locked out!
